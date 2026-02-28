@@ -37,17 +37,6 @@ function About() {
               <li>Node.js</li>
             </ul>
           </div>
-
-          <div className="about__image-wrapper">
-            <div className="about__image">
-              <img
-                src="/photo.jpg"
-                alt="Marcelino Sedhum"
-                className="about__image-photo"
-              />
-              <div className="about__image-border" />
-            </div>
-          </div>
         </div>
       </div>
     </section>
