@@ -1,0 +1,133 @@
+.projects {
+  padding: 6rem 2rem;
+}
+
+.projects__container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.projects__list {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.project-card--reversed {
+  direction: rtl;
+}
+
+.project-card--reversed > * {
+  direction: ltr;
+}
+
+.project-card__image {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.project-card__image-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, var(--color-bg-card), rgba(100, 255, 218, 0.05));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  transition: transform 0.3s;
+}
+
+.project-card__image-placeholder:hover {
+  transform: scale(1.02);
+}
+
+.project-card__content {
+  padding: 1rem 0;
+}
+
+.project-card__overline {
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.project-card__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 1.2rem;
+}
+
+.project-card__description {
+  background: var(--color-bg-card);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--color-border);
+}
+
+.project-card__description p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.project-card__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1.2rem;
+}
+
+.project-card__tech li {
+  font-size: 0.8rem;
+  font-family: 'Inter', monospace;
+  color: var(--color-text-light);
+  background: rgba(100, 255, 218, 0.07);
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  border: 1px solid rgba(100, 255, 218, 0.15);
+}
+
+.project-card__links {
+  display: flex;
+  gap: 1rem;
+}
+
+.project-card__links a {
+  color: var(--color-text-light);
+  transition: color 0.3s, transform 0.3s;
+  display: flex;
+}
+
+.project-card__links a:hover {
+  color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .project-card,
+  .project-card--reversed {
+    grid-template-columns: 1fr;
+    direction: ltr;
+    gap: 1rem;
+  }
+}
+
+.projects__view-all {
+  display: flex;
+  justify-content: center;
+  margin-top: 4rem;
+}
