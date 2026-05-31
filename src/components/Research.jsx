@@ -1,59 +1,39 @@
+import Lattice from './Lattice'
+import { research } from '../data/content'
 import './Research.css'
-
-const researchItems = [
-  {
-    title: 'Post-Quantum Cryptography (PQC)',
-    status: 'Ongoing',
-    description:
-      'Researching lattice-based and code-based cryptographic schemes that remain secure against quantum adversaries. Exploring the mathematical foundations of post-quantum key exchange and digital signature algorithms, with a focus on NIST PQC standardization candidates.',
-    topics: [
-      'Lattice-Based Cryptography',
-      'NIST PQC Standards',
-      'Quantum-Secure Protocols',
-      'Mathematical Cryptanalysis',
-    ],
-    icon: '🔐',
-  },
-  {
-    title: 'Bank Customer Churn Prediction',
-    status: 'Completed',
-    description:
-      'Developed machine learning models to predict bank customer churn using demographic, transactional, and behavioral features. Applied data preprocessing, feature engineering, and compared multiple classifiers to identify at-risk customers and key churn drivers.',
-    topics: [
-      'Supervised Learning',
-      'Feature Engineering',
-      'Classification Models',
-      'Customer Analytics',
-    ],
-    icon: '🏦',
-  },
-]
 
 function Research() {
   return (
     <section id="research" className="research">
-      <div className="research__container">
-        <h2 className="section-heading">
-          <span className="section-heading__number">03.</span> Research
-        </h2>
+      <div className="shell research__grid">
+        <div className="research__aside">
+          <h2 className="h-section" data-reveal>Research</h2>
+          <p className="lede research__intro" data-reveal>
+            Where the long game lives: the mathematics of staying secure after quantum
+            machines arrive, and the models that learn from messy real-world data.
+          </p>
+        </div>
 
-        <div className="research__grid">
-          {researchItems.map((item) => (
-            <div key={item.title} className="research-card">
-              <div className="research-card__header">
-                <span className="research-card__icon">{item.icon}</span>
-                <span className={`research-card__status research-card__status--${item.status.toLowerCase()}`}>
-                  {item.status}
-                </span>
+        <div className="research__list">
+          {research.map((r) => (
+            <article className="rcard panel" key={r.name} data-reveal-blur>
+              <div className="rcard__inner panel__inner">
+                <Lattice seed={r.seed} hue={r.hue} nodes={14} className="rcard__lattice" />
+                <div className="rcard__head">
+                  <span className={`rstatus rstatus--${r.status.toLowerCase()}`}>
+                    <span className="rstatus__dot" aria-hidden="true" />
+                    {r.status}
+                  </span>
+                </div>
+                <h3 className="rcard__title">{r.name}</h3>
+                <p className="rcard__blurb">{r.blurb}</p>
+                <ul className="rcard__topics">
+                  {r.topics.map((t) => (
+                    <li className="pill" key={t}>{t}</li>
+                  ))}
+                </ul>
               </div>
-              <h3 className="research-card__title">{item.title}</h3>
-              <p className="research-card__description">{item.description}</p>
-              <ul className="research-card__topics">
-                {item.topics.map((topic) => (
-                  <li key={topic}>{topic}</li>
-                ))}
-              </ul>
-            </div>
+            </article>
           ))}
         </div>
       </div>
