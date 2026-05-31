@@ -1,72 +1,151 @@
-.skills {
-  padding: 6rem 2rem;
+.stack {
+  padding: var(--section-y) 0;
 }
 
-.skills__container {
-  max-width: 1000px;
-  margin: 0 auto;
+.stack__head {
+  max-width: 60ch;
+  margin-bottom: clamp(2.5rem, 5vh, 4rem);
+}
+.stack__head .lede {
+  margin-top: 1.4rem;
 }
 
-.skills__grid {
+/* Gapless bento: 1px grid gap reveals the line color underneath */
+.stack__bento {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-flow: dense;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  overflow: hidden;
 }
 
-.skill-card {
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 2rem;
-  transition: transform 0.3s, border-color 0.3s;
-}
-
-.skill-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--color-accent);
-}
-
-.skill-card__icon {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-}
-
-.skill-card__title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: 1.2rem;
-}
-
-.skill-card__list {
-  list-style: none;
-  padding: 0;
+.cell {
+  background: var(--bg-2);
+  padding: clamp(1.5rem, 2.6vw, 2.3rem);
+  position: relative;
+  min-height: 188px;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  overflow: hidden;
+}
+.cell h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  letter-spacing: -0.02em;
 }
 
-.skill-card__item {
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-  padding-left: 1rem;
-  position: relative;
+.cell__items {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1.6rem;
+}
+.cell__items li {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  color: var(--text-dim);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: color 0.3s var(--ease-fluid), border-color 0.3s var(--ease-fluid);
+}
+.cell__items li:hover {
+  color: var(--text);
+  border-color: var(--accent-line);
 }
 
-.skill-card__item::before {
-  content: '';
+/* A: Quantum (tall, lattice) */
+.cell--quantum {
+  grid-column: span 5;
+  grid-row: span 2;
+}
+.cell__lattice {
   position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-accent);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.42;
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+}
+.cell--quantum .cell__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.cell__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.cell__label span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.cell--quantum .cell__items li {
+  font-size: 0.82rem;
+  background: rgba(6, 7, 13, 0.5);
+  border-color: var(--line-strong);
 }
 
-@media (max-width: 768px) {
-  .skills__grid {
+/* B / C */
+.cell--lang {
+  grid-column: span 7;
+}
+.cell--hw {
+  grid-column: span 4;
+}
+
+/* D: Now (gradient accent) */
+.cell--now {
+  grid-column: span 3;
+  background: linear-gradient(150deg, rgba(61, 220, 255, 0.14), rgba(154, 107, 255, 0.12)), var(--bg-2);
+}
+.cell--now h3 {
+  color: var(--text);
+}
+.cell__now-line {
+  margin-top: auto;
+  padding-top: 1.4rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .cell--quantum {
+    grid-column: span 12;
+    grid-row: span 1;
+  }
+  .cell--lang {
+    grid-column: span 12;
+  }
+  .cell--hw {
+    grid-column: span 7;
+  }
+  .cell--now {
+    grid-column: span 5;
+  }
+}
+@media (max-width: 560px) {
+  .stack__bento {
     grid-template-columns: 1fr;
+  }
+  .cell {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    min-height: 150px;
   }
 }

@@ -1,11 +1,68 @@
+/* ============================================================================
+   MARCELINO SEDHUM - "Superposition"
+   Design system: dark-tech / quantum. One locked UI accent (quantum cyan).
+   The cyan -> violet spectrum appears ONLY in ambient field visuals, never
+   on interactive chrome.
+   ========================================================================== */
+
 :root {
-  --color-bg: #0a0f1c;
-  --color-bg-card: #111827;
-  --color-accent: #64ffda;
-  --color-text: #e2e8f0;
-  --color-text-light: #cbd5e1;
-  --color-text-muted: #8892b0;
-  --color-border: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+
+  /* --- Surfaces (cool near-black, never pure #000) --- */
+  --bg: #06070d;
+  --bg-1: #090b13;
+  --bg-2: #0c0e18;
+  --bg-3: #11131f;
+  --surface: rgba(255, 255, 255, 0.025);
+  --surface-2: rgba(255, 255, 255, 0.045);
+
+  /* --- Hairlines --- */
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+
+  /* --- Text --- */
+  --text: #eaf0f7;
+  --text-dim: #aab4c6;
+  --text-faint: #6c7689;
+
+  /* --- Locked UI accent: quantum cyan (every CTA, link, focus, active) --- */
+  --accent: #3ddcff;
+  --accent-soft: rgba(61, 220, 255, 0.14);
+  --accent-line: rgba(61, 220, 255, 0.35);
+  --on-accent: #04141a;
+
+  /* --- Ambient spectrum (canvas / glow / deep backgrounds ONLY) --- */
+  --q-cyan: #3ddcff;
+  --q-indigo: #6470ff;
+  --q-violet: #9a6bff;
+
+  /* --- Type --- */
+  --font-display: 'Clash Display', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* --- Radii (shape lock: pills for interactive, squircle for cards) --- */
+  --r-pill: 999px;
+  --r-card: 26px;
+  --r-inner: 19px; /* card radius minus 7px bezel padding */
+  --r-sm: 12px;
+
+  /* --- Motion --- */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+
+  /* --- Rhythm --- */
+  --section-y: clamp(7rem, 14vh, 13rem);
+  --shell: 1280px;
+  --gutter: clamp(1.25rem, 5vw, 3.5rem);
+
+  /* --- Layers --- */
+  --z-canvas: 0;
+  --z-content: 1;
+  --z-grain: 80;
+  --z-nav: 200;
+  --z-overlay: 190;
 }
 
 *,
@@ -17,106 +74,290 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 7rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
   line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  position: relative;
+  min-height: 100dvh;
 }
 
-/* Utility: Buttons */
-.btn {
-  display: inline-block;
-  padding: 0.8rem 2rem;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border: none;
-}
-
-.btn--primary {
-  background: var(--color-accent);
-  color: var(--color-bg);
-}
-
-.btn--primary:hover {
-  background: #4de8c2;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(100, 255, 218, 0.3);
-}
-
-.btn--outline {
-  background: transparent;
-  color: var(--color-accent);
-  border: 2px solid var(--color-accent);
-}
-
-.btn--outline:hover {
-  background: rgba(100, 255, 218, 0.08);
-  transform: translateY(-2px);
-}
-
-.btn--lg {
-  padding: 1rem 2.5rem;
-  font-size: 1.05rem;
-}
-
-/* Utility: Section Headings */
-.section-heading {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: 3rem;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-.section-heading::after {
+/* Deep ambient vignette behind everything */
+body::before {
   content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--color-border);
-  max-width: 300px;
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(100, 112, 255, 0.10), transparent 55%),
+    radial-gradient(80% 60% at 100% 100%, rgba(154, 107, 255, 0.07), transparent 60%),
+    radial-gradient(70% 50% at 0% 80%, rgba(61, 220, 255, 0.06), transparent 60%);
 }
 
-.section-heading__number {
-  color: var(--color-accent);
-  font-size: 1rem;
-  font-weight: 500;
-  font-family: 'Inter', monospace;
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
 }
 
-/* Selection */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
 ::selection {
-  background: rgba(100, 255, 218, 0.2);
-  color: var(--color-text);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-/* Scrollbar */
+/* ---- Lenis smooth scroll ---- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---- Scrollbar ---- */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 9px;
 }
-
 ::-webkit-scrollbar-track {
-  background: var(--color-bg);
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #20232f;
+  border-radius: 99px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2c303f;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--color-text-muted);
+/* ---- Focus ---- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
   border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent);
+/* ============================================================================
+   GLOBAL UTILITIES
+   ========================================================================== */
+
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Eyebrow (rationed: max 1 per 3 sections) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.eyebrow::before {
+  content: '';
+  width: 1.6rem;
+  height: 1px;
+  background: var(--accent-line);
+}
+
+/* Section display heading */
+.h-section {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.lede {
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--text-dim);
+  max-width: 60ch;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+/* ---- Buttons: pill + nested "button-in-button" icon ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 0.55rem 0.5rem 1.45rem;
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform 0.5s var(--ease-fluid),
+    background-color 0.45s var(--ease-fluid),
+    border-color 0.45s var(--ease-fluid),
+    color 0.45s var(--ease-fluid);
+  will-change: transform;
+}
+.btn__icon {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+  transition: transform 0.5s var(--ease-fluid), background-color 0.45s var(--ease-fluid);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 10px 40px -12px rgba(61, 220, 255, 0.55);
+}
+.btn--primary .btn__icon {
+  background: rgba(4, 20, 26, 0.18);
+}
+.btn--primary:hover .btn__icon {
+  transform: translate(3px, -3px);
+  background: rgba(4, 20, 26, 0.28);
+}
+
+.btn--ghost {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--line-strong);
+  backdrop-filter: blur(8px);
+}
+.btn--ghost .btn__icon {
+  background: rgba(255, 255, 255, 0.08);
+}
+.btn--ghost:hover {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+.btn--ghost:hover .btn__icon {
+  transform: translate(3px, -3px);
+  background: var(--accent-soft);
+}
+
+.btn--lg {
+  font-size: 1.05rem;
+  padding: 0.65rem 0.7rem 0.65rem 1.7rem;
+}
+.btn--lg .btn__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* ---- Double-bezel panel (machined-hardware enclosures) ---- */
+.panel {
+  padding: 7px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.panel__inner {
+  position: relative;
+  border-radius: var(--r-inner);
+  background: var(--bg-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+/* ---- Tech pills ---- */
+.pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+  padding: 0.32rem 0.7rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+/* ---- Film grain (fixed, never on scrolling content) ---- */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================================
+   REVEAL SYSTEM (progressive enhancement)
+   Hidden initial state applies ONLY when motion is enabled via JS.
+   ========================================================================== */
+html.has-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  will-change: transform, opacity;
+}
+html.has-motion [data-reveal-blur] {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(28px);
+}
+
+/* ============================================================================
+   REDUCED MOTION - collapse everything to static
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html [data-reveal],
+  html [data-reveal-blur] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
 }

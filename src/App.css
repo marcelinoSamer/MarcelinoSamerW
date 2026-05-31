@@ -1,1 +1,17 @@
-/* App-level styles are in index.css */
+/* App-level layout. Tokens, utilities and resets live in index.css */
+
+main {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+/* Top sentinel the navbar observes to switch into its condensed state,
+   instead of a per-frame scroll listener. */
+.scroll-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 80px;
+  pointer-events: none;
+}

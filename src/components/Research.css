@@ -1,100 +1,127 @@
 .research {
-  padding: 6rem 2rem;
-}
-
-.research__container {
-  max-width: 1000px;
-  margin: 0 auto;
+  padding: var(--section-y) 0;
 }
 
 .research__grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
 }
 
-.research-card {
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 2rem;
-  transition: transform 0.3s, border-color 0.3s;
+.research__aside {
+  position: sticky;
+  top: 18vh;
+}
+.research__intro {
+  margin-top: 1.6rem;
+  max-width: 40ch;
+}
+
+.research__list {
   display: flex;
   flex-direction: column;
+  gap: clamp(1.4rem, 3vw, 2.2rem);
 }
 
-.research-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--color-accent);
+.rcard {
+  padding: 7px;
 }
-
-.research-card__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.2rem;
+.rcard__inner {
+  position: relative;
+  padding: clamp(1.6rem, 3vw, 2.6rem);
+  overflow: hidden;
 }
-
-.research-card__icon {
-  font-size: 2.2rem;
+.rcard__lattice {
+  position: absolute;
+  top: -30%;
+  right: -10%;
+  width: 55%;
+  height: 150%;
+  opacity: 0.5;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 70% 30%, #000, transparent 72%);
+  mask-image: radial-gradient(circle at 70% 30%, #000, transparent 72%);
 }
-
-.research-card__status {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 0.3rem 0.8rem;
-  border-radius: 20px;
-}
-
-.research-card__status--ongoing {
-  background: rgba(100, 255, 218, 0.1);
-  color: var(--color-accent);
-  border: 1px solid rgba(100, 255, 218, 0.25);
-}
-
-.research-card__status--completed {
-  background: rgba(139, 92, 246, 0.1);
-  color: #a78bfa;
-  border: 1px solid rgba(139, 92, 246, 0.25);
-}
-
-.research-card__title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: 1rem;
-}
-
-.research-card__description {
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
-  line-height: 1.75;
+.rcard__head {
+  position: relative;
   margin-bottom: 1.5rem;
-  flex: 1;
+}
+.rstatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+.rstatus__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.rstatus--ongoing {
+  color: var(--accent);
+}
+.rstatus--ongoing .rstatus__dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--accent-line);
+  animation: pulse-dot 2.4s var(--ease-fluid) infinite;
+}
+.rstatus--completed {
+  color: var(--text-dim);
+}
+.rstatus--completed .rstatus__dot {
+  background: var(--text-faint);
+}
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgba(61, 220, 255, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(61, 220, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(61, 220, 255, 0); }
 }
 
-.research-card__topics {
+.rcard__title {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.rcard__blurb {
+  position: relative;
+  margin-top: 1.1rem;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--text-dim);
+  max-width: 52ch;
+}
+.rcard__topics {
+  position: relative;
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  list-style: none;
-  padding: 0;
+  margin-top: 1.6rem;
 }
 
-.research-card__topics li {
-  font-size: 0.78rem;
-  font-family: 'Inter', monospace;
-  color: var(--color-text-light);
-  background: rgba(100, 255, 218, 0.07);
-  padding: 0.3rem 0.7rem;
-  border-radius: 20px;
-  border: 1px solid rgba(100, 255, 218, 0.15);
-}
-
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .research__grid {
     grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .research__aside {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rstatus--ongoing .rstatus__dot {
+    animation: none;
   }
 }
